@@ -39,7 +39,11 @@ form.addEventListener('submit', async (e) => {
     if (seed) url += `&seed=${seed}`;
 
     try {
-        const response = await fetch(url);
+        const response = await fetch(url, {
+            headers: {
+                'Authorization': 'Bearer abcok6DiII4AOrN6'
+            }
+        });
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
