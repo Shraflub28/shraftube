@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>YouTube Clone</title>
+        <link rel="stylesheet" href="style.css" />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        />
+    </head>
+    <body>
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-btn" id="menuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="logo" onclick="window.location.reload()">
+                    <i class="fab fa-youtube"></i>
+                    <span>YouTube Clone</span>
+                </div>
+            </div>
+
+            <div class="header-center">
+                <form class="search-bar" id="searchForm">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search"
+                        autocomplete="off"
+                    />
+                    <button type="submit" class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div class="header-right">
+                <button class="icon-btn">
+                    <i class="fas fa-video"></i>
+                </button>
+                <button class="icon-btn">
+                    <i class="fas fa-bell"></i>
+                </button>
+                <button class="icon-btn">
+                    <i class="fas fa-user-circle"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-link active" data-action="home">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-link" data-action="trending">
+                    <i class="fas fa-fire"></i>
+                    <span>Trending</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-folder"></i>
+                    <span>Subscriptions</span>
+                </a>
+                <hr />
+                <a href="#" class="nav-link">
+                    <i class="fas fa-history"></i>
+                    <span>History</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-clock"></i>
+                    <span>Watch Later</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-thumbs-up"></i>
+                    <span>Liked Videos</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Category Pills -->
+            <div class="categories" id="categories">
+                <button class="category-btn active" data-query="">All</button>
+                <button class="category-btn" data-query="music">Music</button>
+                <button class="category-btn" data-query="gaming">Gaming</button>
+                <button class="category-btn" data-query="news">News</button>
+                <button class="category-btn" data-query="live">Live</button>
+                <button class="category-btn" data-query="sports">Sports</button>
+                <button class="category-btn" data-query="learning">
+                    Learning
+                </button>
+                <button class="category-btn" data-query="technology">
+                    Technology
+                </button>
+                <button class="category-btn" data-query="cooking">
+                    Cooking
+                </button>
+            </div>
+
+            <!-- Video Player Section -->
+            <div
+                class="video-player-section"
+                id="videoPlayerSection"
+                style="display: none"
+            >
+                <div class="video-layout">
+                    <div class="video-primary">
+                        <div class="video-container">
+                            <iframe
+                                id="videoPlayer"
+                                width="100%"
+                                height="100%"
+                                frameborder="0"
+                                allowfullscreen
+                                allow="autoplay; encrypted-media"
+                            ></iframe>
+                        </div>
+
+                        <div class="video-info">
+                            <h1 id="videoTitle"></h1>
+                            <div class="video-stats-row">
+                                <span id="videoViews"></span>
+                                <div class="video-actions">
+                                    <button class="action-btn">
+                                        <i class="fas fa-thumbs-up"></i>
+                                        <span id="likeCount"></span>
+                                    </button>
+                                    <button class="action-btn">
+                                        <i class="fas fa-thumbs-down"></i>
+                                    </button>
+                                    <button class="action-btn">
+                                        <i class="fas fa-share"></i>
+                                        Share
+                                    </button>
+                                    <button class="action-btn">
+                                        <i class="fas fa-download"></i>
+                                        Save
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="channel-info">
+                                <div class="channel-details">
+                                    <div class="channel-avatar">
+                                        <img id="channelAvatar" src="" alt="" />
+                                    </div>
+                                    <div>
+                                        <h3 id="channelName"></h3>
+                                        <span id="channelSubs"></span>
+                                    </div>
+                                </div>
+                                <button class="subscribe-btn">Subscribe</button>
+                            </div>
+
+                            <div class="video-description">
+                                <p id="videoDescription"></p>
+                            </div>
+
+                            <div class="comments-section">
+                                <h3 id="commentsCount">Comments</h3>
+                                <div id="commentsList"></div>
+                            </div>
+                        </div>
+
+                        <button class="back-btn" id="backBtn">
+                            <i class="fas fa-arrow-left"></i> Back to videos
+                        </button>
+                    </div>
+
+                    <div class="video-suggestions">
+                        <h3>Suggested Videos</h3>
+                        <div id="suggestionsContainer"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Videos Grid -->
+            <div class="videos-grid" id="videosGrid">
+                <div class="loading" id="loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading videos...</p>
+                </div>
+            </div>
+        </main>
+
+        <script src="script.js"></script>
+    </body>
+</html>
